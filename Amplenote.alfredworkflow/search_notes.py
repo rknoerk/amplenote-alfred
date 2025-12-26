@@ -156,6 +156,11 @@ def format_alfred_output(notes, query):
             "icon": {"path": "icon.png"},
             "mods": {
                 "cmd": {
+                    "subtitle": f"Add task to: {name}",
+                    "arg": json.dumps({"action": "add_task", "note_uuid": uuid, "note_name": name}),
+                    "valid": True
+                },
+                "alt": {
                     "subtitle": f"Copy note URL",
                     "arg": f"https://www.amplenote.com/notes/{uuid}",
                     "valid": True

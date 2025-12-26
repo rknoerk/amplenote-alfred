@@ -8,11 +8,70 @@
 	<string>Productivity</string>
 	<key>connections</key>
 	<dict>
-		<key>5A8E9B2C-1234-4567-8901-ABCDEF123456</key>
+		<key>SEARCH-NOTES-1111</key>
 		<array>
 			<dict>
 				<key>destinationuid</key>
-				<string>6B9F0C3D-2345-5678-9012-BCDEF2345678</string>
+				<string>OPEN-URL-2222</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitowards</key>
+				<string></string>
+			</dict>
+			<dict>
+				<key>destinationuid</key>
+				<string>TASK-INPUT-3333</string>
+				<key>modifiers</key>
+				<integer>1048576</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitowards</key>
+				<string></string>
+			</dict>
+			<dict>
+				<key>destinationuid</key>
+				<string>COPY-URL-6666</string>
+				<key>modifiers</key>
+				<integer>524288</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitowards</key>
+				<string></string>
+			</dict>
+		</array>
+		<key>TASK-INPUT-3333</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>SUBMIT-TASK-4444</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitowards</key>
+				<string></string>
+			</dict>
+		</array>
+		<key>SUBMIT-TASK-4444</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>NOTIFICATION-5555</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitowards</key>
+				<string></string>
+			</dict>
+		</array>
+		<key>ADD-TASK-QUICK-7777</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>SUBMIT-TASK-4444</string>
 				<key>modifiers</key>
 				<integer>0</integer>
 				<key>modifiersubtext</key>
@@ -25,7 +84,7 @@
 	<key>createdby</key>
 	<string>Robert Knoerk</string>
 	<key>description</key>
-	<string>Search and open Amplenote notes</string>
+	<string>Search notes and add tasks to Amplenote</string>
 	<key>disabled</key>
 	<false/>
 	<key>name</key>
@@ -66,7 +125,7 @@
 				<key>scriptfile</key>
 				<string></string>
 				<key>subtext</key>
-				<string>Search your Amplenote notes</string>
+				<string>Search notes (Cmd+Enter to add task)</string>
 				<key>title</key>
 				<string>Search Amplenote</string>
 				<key>type</key>
@@ -77,7 +136,7 @@
 			<key>type</key>
 			<string>alfred.workflow.input.scriptfilter</string>
 			<key>uid</key>
-			<string>5A8E9B2C-1234-4567-8901-ABCDEF123456</string>
+			<string>SEARCH-NOTES-1111</string>
 			<key>version</key>
 			<integer>3</integer>
 		</dict>
@@ -94,39 +153,241 @@
 			<key>type</key>
 			<string>alfred.workflow.action.openurl</string>
 			<key>uid</key>
-			<string>6B9F0C3D-2345-5678-9012-BCDEF2345678</string>
+			<string>OPEN-URL-2222</string>
 			<key>version</key>
 			<integer>1</integer>
 		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>clipboardtext</key>
+				<string>{query}</string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.output.clipboard</string>
+			<key>uid</key>
+			<string>COPY-URL-6666</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<false/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>keyword</key>
+				<string></string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyalinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string>Loading...</string>
+				<key>script</key>
+				<string>python3 task_input.py "{query}"</string>
+				<key>scriptargtype</key>
+				<integer>0</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>subtext</key>
+				<string>Type task and select date</string>
+				<key>title</key>
+				<string>Add Task</string>
+				<key>type</key>
+				<integer>0</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>TASK-INPUT-3333</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>script</key>
+				<string>python3 submit_task.py "{query}"</string>
+				<key>scriptargtype</key>
+				<integer>0</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>type</key>
+				<integer>0</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>SUBMIT-TASK-4444</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>lastpathcomponent</key>
+				<false/>
+				<key>onlyshowifquerypopulated</key>
+				<false/>
+				<key>removeextension</key>
+				<false/>
+				<key>text</key>
+				<string>{query}</string>
+				<key>title</key>
+				<string>Amplenote</string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.output.notification</string>
+			<key>uid</key>
+			<string>NOTIFICATION-5555</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<false/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>keyword</key>
+				<string>at</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyalinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string>Loading...</string>
+				<key>script</key>
+				<string>python3 add_task.py "{query}"</string>
+				<key>scriptargtype</key>
+				<integer>0</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>subtext</key>
+				<string>Quick add task to INBOX</string>
+				<key>title</key>
+				<string>Add Task</string>
+				<key>type</key>
+				<integer>0</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>ADD-TASK-QUICK-7777</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
 	</array>
 	<key>readme</key>
-	<string>Search and open Amplenote notes directly from Alfred.
+	<string>Search and add tasks to Amplenote directly from Alfred.
 
-Usage:
-1. Type "an" followed by your search query
-2. Select a note to open it in your browser
+SEARCH NOTES:
+- Type "an" followed by your search query
+- Enter: Open note in browser
+- Cmd+Enter: Add task to this note
+- Alt+Enter: Copy note URL
 
-Setup:
-Run the setup script to configure your Amplenote API credentials.</string>
+ADD TASK (to selected note):
+- After Cmd+Enter, type your task
+- Select due date: Today, Tomorrow, Next Week, or No Date
+
+QUICK ADD (to INBOX):
+- Type "at" followed by your task
+- Select due date
+- Task is added to your most recent INBOX note
+
+SETUP:
+1. Run setup.py to configure API credentials
+2. Create a note with the "INBOX" tag for quick add</string>
 	<key>uidata</key>
 	<dict>
-		<key>5A8E9B2C-1234-4567-8901-ABCDEF123456</key>
+		<key>SEARCH-NOTES-1111</key>
 		<dict>
 			<key>xpos</key>
 			<integer>100</integer>
 			<key>ypos</key>
-			<integer>100</integer>
+			<integer>50</integer>
 		</dict>
-		<key>6B9F0C3D-2345-5678-9012-BCDEF2345678</key>
+		<key>OPEN-URL-2222</key>
 		<dict>
 			<key>xpos</key>
 			<integer>350</integer>
 			<key>ypos</key>
+			<integer>50</integer>
+		</dict>
+		<key>COPY-URL-6666</key>
+		<dict>
+			<key>xpos</key>
+			<integer>350</integer>
+			<key>ypos</key>
+			<integer>150</integer>
+		</dict>
+		<key>TASK-INPUT-3333</key>
+		<dict>
+			<key>xpos</key>
+			<integer>350</integer>
+			<key>ypos</key>
+			<integer>250</integer>
+		</dict>
+		<key>SUBMIT-TASK-4444</key>
+		<dict>
+			<key>xpos</key>
+			<integer>600</integer>
+			<key>ypos</key>
+			<integer>250</integer>
+		</dict>
+		<key>NOTIFICATION-5555</key>
+		<dict>
+			<key>xpos</key>
+			<integer>850</integer>
+			<key>ypos</key>
+			<integer>250</integer>
+		</dict>
+		<key>ADD-TASK-QUICK-7777</key>
+		<dict>
+			<key>xpos</key>
 			<integer>100</integer>
+			<key>ypos</key>
+			<integer>350</integer>
 		</dict>
 	</dict>
 	<key>version</key>
-	<string>1.0.0</string>
+	<string>1.2.0</string>
 	<key>webaddress</key>
 	<string>https://www.binaryminds.com</string>
 </dict>
