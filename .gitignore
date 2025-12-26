@@ -1,0 +1,17 @@
+# Credentials and tokens
+.env
+config.json
+
+# Cache and logs
+*.log
+notes_cache.json
+
+# Packaged workflow file (can be rebuilt from source)
+Amplenote-Search.alfredworkflow
+
+# macOS
+.DS_Store
+
+# Temp files from OAuth setup
+oauth_listener.js
+oauth_listener.py
